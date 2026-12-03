@@ -65,13 +65,23 @@ async function saveWords(words, userId) {
 router.get('/get-words', isAuthenticated, async (req, res, next) => {
   const userId = req.session.userId;
   const isRecently = req.query.recently;
+  const currentPare = req.query.current_pare;
+  
   let words;
+
+  // TODO: написать код, отвечающий за возврат слов конкретной языковой пары, в зависимости от данных, пришедших с клиента
 
   try {
     if (isRecently === 'true') {
       words = await db.any(`SELECT * FROM dictionary_entries WHERE user_id = ${userId} ORDER BY created_at DESC LIMIT 5`);
     } else {
-      words = await db.any(`SELECT * FROM dictionary_entries WHERE user_id = ${userId} ORDER BY created_at DESC`);
+      if (currentPare !== 'null') {
+        const [sourceLang, targetLang] = currentPare.split('-');
+
+        words = await db.any(`SELECT * FROM dictionary_entries WHERE user_id = ${userId} AND source_language = '${sourceLang}' AND target_language = '${targetLang}' ORDER BY created_at DESC`);
+      } else {
+        words = await db.any(`SELECT * FROM dictionary_entries WHERE user_id = ${userId} ORDER BY created_at DESC`);
+      }
     };
 
     res.json(words);
