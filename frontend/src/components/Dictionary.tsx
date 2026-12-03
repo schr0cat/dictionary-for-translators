@@ -14,7 +14,7 @@ function Dictionary() {
 
   const getWords = async () => {
     try {
-      const res = await fetch('http://localhost:3010/get-words?recently=false', {
+      const res = await fetch(`http://localhost:3010/get-words?recently=false&current_pare=${currentPare}`, {
         credentials: 'include'
       });
 
@@ -31,7 +31,7 @@ function Dictionary() {
   useEffect(() => {
     // eslint-disable-next-line
     getWords();
-  }, []);
+  }, [currentPare]);
 
   const keyFn = (word: Word) => {
     return word.id;
