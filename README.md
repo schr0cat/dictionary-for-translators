@@ -44,6 +44,31 @@ cd backend
 npm i
 ```
 
+## Подготовка БД
+
+Схема базы данных находится в файле [backend/sql/schema.sql](backend/sql/schema.sql)
+
+Файл создаёт таблицы `users` и `dictionary_entries`.
+
+Схема экспортирована из PostgreSQL 17.6. Для воспроизведения
+окружения рекомендуется использовать PostgreSQL 17.6
+и утилиты этой версии или совместимые более новые.
+
+### Создание таблиц
+
+В PSQL Tool выполните:
+
+```text
+\set ON_ERROR_STOP on
+\i 'L:/projects/dictionary-for-translators/backend/sql/schema.sql'
+```
+
+Замените путь в примере на полный путь к файлу `schema.sql`
+в своей копии проекта.
+
+После создания таблиц настройте подключение backend к этой
+базе в `backend/config/db.js`.
+
 ## Установка зависимостей - клиент
 
 Перейдите из корня в каталог frontend
