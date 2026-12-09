@@ -3,6 +3,8 @@ import { useState } from 'react';
 import type { SubmitHandler } from 'react-hook-form'
 import FormSelect from './Select/FormSelect';
 import { languages } from '../api/languages';
+import classNames from 'classnames';
+import { twMerge } from 'tailwind-merge';
 
 interface AddWordsFormInput {
   word: string,
@@ -10,10 +12,17 @@ interface AddWordsFormInput {
   [key: string]: string
 };
 
-function AddWordsForm() {
+function AddWordsForm({...rest}) {
   const [wordIdx, setWordIdx] = useState(1); // Хранит в себе индекс текущего слова, если пользователь захочет добавить более 1 нового слова внутри формы
   const [dynamicRenderedInputs, setdynamicRenderedInputs] = useState<React.ReactElement[] | null>(null);
-
+  const classes: string = twMerge(
+    classNames(
+      'border border-(--color-border-gray) rounded-lg',
+      'p-5.5',
+      'max-w-[400px]',
+      rest.className
+    )
+  )
   
   const { 
     register, 
@@ -51,35 +60,39 @@ function AddWordsForm() {
     setWordIdx(wordIdx + 1);
   };
 
-  return <form onSubmit={handleSubmit(onSubmit)}>
+  return <form onSubmit={handleSubmit(onSubmit)} className={classes}>
     <fieldset>
-      <label>Выберите исходный язык</label>
+      <label
+        className='text-lg text-(--color-text-gray) mb-(--gap-medium) block text-center'
+      >
+        Выберите исходный язык и язык перевода
+      </label>
 
-      <FormSelect
-        label='originLang'
-        register={register}
-        options={languages}
-        required
-        aria-invalid={errors.originLang ? "true" : "false"}
-      />
+      <div className='flex justify-center gap-x-12.5 bg-[url(img/svg/switch-arrow.svg)] bg-no-repeat bg-center'>
+        <FormSelect
+          label='originLang'
+          register={register}
+          options={languages}
+          required
+          aria-invalid={errors.originLang ? "true" : "false"}
+        />
 
-      {errors.originLang?.type === 'required' && (
-        <p role='alert'>Выбор исходного языка обязателен!</p>
-      )}
+        {errors.originLang?.type === 'required' && (
+          <p role='alert'>Выбор исходного языка обязателен!</p>
+        )}
 
-      <label>Выберите язык перевода</label>
+        <FormSelect
+          label='translateLang'
+          register={register}
+          options={languages}
+          required
+          aria-invalid={errors.translateLang ? "true" : "false"}
+        />
 
-      <FormSelect
-        label='translateLang'
-        register={register}
-        options={languages}
-        required
-        aria-invalid={errors.translateLang ? "true" : "false"}
-      />
-
-      {errors.translateLang?.type === 'required' && (
-        <p role='alert'>Выбор языка перевода обязателен!</p>
-      )}
+        {errors.translateLang?.type === 'required' && (
+          <p role='alert'>Выбор языка перевода обязателен!</p>
+        )}
+      </div>
     </fieldset>
 
     <fieldset>
