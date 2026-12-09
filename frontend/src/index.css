@@ -13,9 +13,16 @@
   /* Layer colors */
   --color-layer-gray: #e8e8e8;
   --color-layer-darkgray: #cfcfcf;
+  --color-layer-lightgray: #f8fafc;
 
   /* Border colors */
   --color-border-gray: #c5c5c5;
+
+  /* Spacing */
+  --gap-big: 32px;
+  --gap-medium: 24px;
+  --gap-regular: 16px;
+  --gap-small: 8px;
 } 
 
 /* TODO: заменить конкретные названия цветов на переменные в файлах, где эти цвета используются */
@@ -24,6 +31,7 @@
 
 body {
   overflow-x: hidden;
+  background-color: var(--color-layer-lightgray);
 }
 
 .container {

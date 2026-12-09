@@ -47,7 +47,13 @@ function Select<T extends FieldValues>({
   const renderedOptions = options.map((option) => {
     return <option 
       key={option.value}
-      className='p-2 border border-x-2 border-gray-100 w-fit cursor-pointer'
+      className='
+        p-2 
+        border border-x-2 border-gray-100
+        w-fit
+        cursor-pointer
+        bg-(--color-layer-gray)
+      '
       value={option.value}
     >
       {option.label}
@@ -55,7 +61,13 @@ function Select<T extends FieldValues>({
   });
 
   const classes: string = twMerge(classNames(
-    'px-2 py-3 border-2 border-gray-100 rounded-md w-fit cursor-pointer', rest.className
+    'px-3 py-3',
+    'border-2 border-gray-100 rounded-md',
+    'w-fit',
+    'cursor-pointer',
+    'bg-(--color-layer-gray)',
+    'text-base',
+    rest.className
   ));
 
   // Если select не внутри формы
@@ -67,7 +79,7 @@ function Select<T extends FieldValues>({
         onClick={() => setIsOpen(!isOpen)}
         {...register(label, {required})}
       >
-        <option value=''>Выбрать...</option>
+        <option value='' className='bg-(--color-layer-gray)'>Выбрать...</option>
 
         {renderedOptions}
       </select>

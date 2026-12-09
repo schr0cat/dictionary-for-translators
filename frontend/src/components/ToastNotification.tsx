@@ -33,7 +33,7 @@ function ToastNotification({
   if (!container) return null;
 
   return createPortal(
-    <div className={classes}>
+    <div className={classes} {...rest}>
       {children}
     </div>,
     container

@@ -6,11 +6,9 @@ function AddWordsPage() {
 
   return <div>
     {(status === 'ready' && user) ? (
-      <>
-        Add words
-
+      <div className='flex justify-center pt-50'>
         <AddWordsForm></AddWordsForm>
-      </>
+      </div>
     ) : (
       <>
         Содержимое для неавторизованного пользователя
