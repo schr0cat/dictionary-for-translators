@@ -15,6 +15,7 @@ interface AddWordsFormInput {
 function AddWordsForm({...rest}) {
   const [wordIdx, setWordIdx] = useState(1); // Хранит в себе индекс текущего слова, если пользователь захочет добавить более 1 нового слова внутри формы
   const [dynamicRenderedInputs, setdynamicRenderedInputs] = useState<React.ReactElement[] | null>(null);
+
   const classes: string = twMerge(
     classNames(
       'border border-(--color-border-gray) rounded-lg',
@@ -22,6 +23,14 @@ function AddWordsForm({...rest}) {
       'max-w-[400px]',
       rest.className
     )
+  );
+
+  const inputClasses = classNames(
+    'bg-(--color-layer-gray)',
+    'w-full',
+    'px-4.5 py-3',
+    'rounded-lg',
+    'placeholder:text-(--color-text-lightgray)'
   )
   
   const { 
@@ -49,9 +58,11 @@ function AddWordsForm({...rest}) {
     const inputs: React.ReactElement[] = Array.isArray(dynamicRenderedInputs) ? [...dynamicRenderedInputs] : []; // Если в переменной dynamicRenderedInputs хранится массив, то переменная inputs будет массивом со значениями старого массива. Если dynamicRenderedInputs это null, тогда inputs будет пустым массивом.
 
     const newInputs = <div key={Math.ceil(Math.random() * 1000)}>
-        <input {...register(`word${wordIdx}`)} placeholder='Введите слово' required />
-        <input {...register(`translate${wordIdx}`)} placeholder='Введите перевод слова' required /> 
+      <fieldset className='mb-5'>
+        <input {...register(`word${wordIdx}`)} placeholder='Введите слово' className={classNames(inputClasses, 'mb-(--gap-regular)')} required />
+        <input {...register(`translate${wordIdx}`)} placeholder='Введите перевод слова' className={inputClasses} required /> 
         {/* Создаём 2 новых инпута, регистрируем их имя как: word | translate + индекс текущего слова */}
+      </fieldset>
     </div>
 
     inputs.push(newInputs);
@@ -68,7 +79,7 @@ function AddWordsForm({...rest}) {
         Выберите исходный язык и язык перевода
       </label>
 
-      <div className='flex justify-center gap-x-12.5 bg-[url(img/svg/switch-arrow.svg)] bg-no-repeat bg-center'>
+      <div className='flex justify-center gap-x-12.5 bg-[url(img/svg/switch-arrow.svg)] bg-no-repeat bg-center mb-(--gap-big)'>
         <FormSelect
           label='originLang'
           register={register}
@@ -95,25 +106,50 @@ function AddWordsForm({...rest}) {
       </div>
     </fieldset>
 
-    <fieldset>
+    <fieldset className='mb-5'>
       <input 
         {...register('word')}
         placeholder='Введите слово' 
         required 
+        className={classNames(inputClasses, 'mb-(--gap-regular)')}
       />
 
       <input 
         {...register('translate')}
         placeholder='Введите перевод слова' 
         required 
+        className={inputClasses}
       />
     </fieldset>
     
     {dynamicRenderedInputs}
     
-    <button type='button' onClick={handleClick}>Добавить +1 слово</button>
+    <button
+      type='button'
+      onClick={handleClick}
+      className='
+        text-(--color-text-blue)
+        cursor-pointer
+        block
+        mb-12.5
+      '
+    >
+      Добавить ещё одно слово
+    </button>
 
-    <button type='submit'>Сохранить</button>
+    <button
+      type='submit'
+      className='
+        bg-(--color-primary)
+        text-(--color-white) text-lg
+        w-full
+        rounded-lg
+        py-2
+        cursor-pointer
+      '
+    >
+        Сохранить
+      </button>
   </form>
 };
 
