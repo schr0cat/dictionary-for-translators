@@ -5,6 +5,7 @@ import FormSelect from './Select/FormSelect';
 import { languages } from '../api/languages';
 import classNames from 'classnames';
 import { twMerge } from 'tailwind-merge';
+import ToastNotification from './ToastNotification';
 
 interface AddWordsFormInput {
   word: string,
@@ -31,8 +32,8 @@ function AddWordsForm({...rest}) {
     'px-4.5 py-3',
     'rounded-lg',
     'placeholder:text-(--color-text-lightgray)'
-  )
-  
+  );
+
   const { 
     register, 
     handleSubmit,
@@ -79,7 +80,7 @@ function AddWordsForm({...rest}) {
         Выберите исходный язык и язык перевода
       </label>
 
-      <div className='flex justify-center gap-x-12.5 bg-[url(img/svg/switch-arrow.svg)] bg-no-repeat bg-center mb-(--gap-big)'>
+      <div className='flex justify-center gap-x-12.5 bg-[url(img/svg/switch-arrow.svg)] bg-no-repeat bg-center mb-(--gap-big) relative'>
         <FormSelect
           label='originLang'
           register={register}
@@ -88,8 +89,10 @@ function AddWordsForm({...rest}) {
           aria-invalid={errors.originLang ? "true" : "false"}
         />
 
+        {/* TODO: сделать так, чтобы нельзя было сделать перевод с одного языка на такой же другой. Например, с русского на русский и так далее */}
+
         {errors.originLang?.type === 'required' && (
-          <p role='alert'>Выбор исходного языка обязателен!</p>
+          <ToastNotification role='alert' error>Выбор исходного языка обязателен!</ToastNotification>
         )}
 
         <FormSelect
@@ -101,7 +104,7 @@ function AddWordsForm({...rest}) {
         />
 
         {errors.translateLang?.type === 'required' && (
-          <p role='alert'>Выбор языка перевода обязателен!</p>
+          <ToastNotification role='alert' error>Выбор языка перевода обязателен!</ToastNotification>
         )}
       </div>
     </fieldset>
