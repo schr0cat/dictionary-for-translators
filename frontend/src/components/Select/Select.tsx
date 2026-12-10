@@ -4,9 +4,9 @@ import { twMerge } from 'tailwind-merge';
 import type { SelectOption } from '../../api/SelectOption';
 import { useDispatch } from 'react-redux';
 import type { ActionCreatorWithPayload } from '@reduxjs/toolkit';
+import type { ComponentProps } from 'react';
 
-
-interface SelectProps {
+interface SelectProps extends ComponentProps<'select'> {
   options: SelectOption[],
   setterFunc: ActionCreatorWithPayload<string>
 };
@@ -51,13 +51,19 @@ function Select({
     </option>
   });
 
-  const classes: string = classNames(twMerge(
-    'px-2 py-3 border-2 border-gray-100 rounded-md w-fit cursor-pointer'
+  const classes: string = twMerge(classNames(
+    'p-2',
+    'border-2 border-gray-100 rounded-md',
+    'w-fit',
+    'cursor-pointer',
+    'bg-(--color-white)',
+    'text-lg font-semibold',
+    rest.className
   ));
 
-  // TODO: решить проблемы с TS в файлах Select, Dictionary, FormSelect
-
   return <div ref={divEl}>
+    {/* TODO: разобраться с динамической шириной select */}
+    {/* TODO: настроить правильное отображение стрелки в Select и FormSelect */}
       <select
         {...rest}
         className={classes} 

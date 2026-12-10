@@ -27,11 +27,11 @@ function SortableTable<T extends object>({
     return {
       ...column,
       header: () => {
-        return <th 
-          className='cursor-pointer hover:bg-gray-100'
+        return <th
+          className='cursor-pointer hover:bg-gray-100 text-lg text-(--color-text-gray) font-medium text-center'
           onClick={() => setSortColumn(column.label)}
         >
-          <div className='flex items-center gap-2'>
+          <div className='flex items-center gap-2 justify-center'>
             {getIcons(column.label, sortBy, sortOrder)}
             {column.label}
           </div>

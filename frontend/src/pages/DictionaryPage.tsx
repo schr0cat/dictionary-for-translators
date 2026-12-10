@@ -4,11 +4,11 @@ import Dictionary from '../components/Dictionary';
 function DictionaryPage() {
   const { status, user } = useAuth();
 
-  return <div>
+  return <div className='pt-23'>
     {(status === 'ready' && user) ? (
-      <>
+      <div className='flex justify-center'>
         <Dictionary></Dictionary>
-      </>
+      </div>
     ) : (
       <>
         Содержимое для неавторизованного пользователя
