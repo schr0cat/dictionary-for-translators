@@ -37,18 +37,27 @@ function Dictionary() {
     return word.id;
   };
 
-  return <div>
-    <h2>Выберите языковую пару</h2>
+  return <div className='
+    bg-(--color-layer-gray)
+    max-w-[490px]
+    rounded-lg
+    p-5.5
+  '>
+    <h2 className='text-lg text-(--color-text-gray) mb-(--gap-medium)'>Выберите языковую пару</h2>
 
-    <Select options={languagePares} setterFunc={setPare} />
+    <Select options={languagePares} setterFunc={setPare} className='mb-(--gap-medium)' />
 
     {
       words &&
-      <SortableTable
-        data={words}
-        config={translateTableConfig}
-        keyFn={keyFn}
-      />
+      <div>
+        <SortableTable
+          data={words}
+          config={translateTableConfig}
+          keyFn={keyFn}
+          className='bg-(--color-white)'
+        />
+      </div>
+     
     }
     
   </div>
