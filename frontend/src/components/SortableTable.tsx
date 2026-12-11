@@ -46,23 +46,43 @@ function SortableTable<T extends object>({
 function getIcons(label: string, sortBy: string | null, sortOrder: string | null) {
   if (label !== sortBy) {
     return <div>
-      <VscTriangleUp />
-      <VscTriangleDown />
+      <VscTriangleUp
+        className='table-arrow-up'
+        viewBox='3.95 5 8.2 6'
+      />
+      
+      <VscTriangleDown 
+        className='table-arrow-down'
+        viewBox="3.95 5 8.1 6"
+      />
     </div>
   };
 
   if (sortOrder === 'asc') {
     return <div>
-      <VscTriangleUp />
+      <VscTriangleUp
+        className='table-arrow-up'
+        viewBox='3.95 5 8.2 6'
+      />
     </div>
   } else if (sortOrder === 'desc') {
     return <div>
-      <VscTriangleDown />
+      <VscTriangleDown 
+        className='table-arrow-down'
+        viewBox="3.95 5 8.1 6"
+      />
     </div>
   } else {
     return <div>
-      <VscTriangleUp />
-      <VscTriangleDown />
+      <VscTriangleUp
+        className='table-arrow-up'
+        viewBox='3.95 5 8.2 6'
+      />
+
+      <VscTriangleDown 
+        className='table-arrow-down'
+        viewBox="3.95 5 8.1 6"
+      />
     </div>
   };
 };

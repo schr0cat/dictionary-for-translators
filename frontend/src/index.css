@@ -48,3 +48,12 @@ a.reg-link.active {
   background-color: transparent;
   color: var(--color-text-blue);
 }
+
+.table-arrow-up, .table-arrow-down {
+  width: 8.1px;
+  height: 6px;
+}
+
+.table-arrow-up {
+  margin-bottom: 2px;
+}

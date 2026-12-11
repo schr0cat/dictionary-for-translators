@@ -52,13 +52,16 @@ function Select({
   });
 
   const classes: string = twMerge(classNames(
-    'p-2',
+    'py-2 pl-2 pr-6',
     'border-2 border-gray-100 rounded-md',
     'w-fit',
     'cursor-pointer',
     'bg-(--color-white)',
     'text-lg font-semibold',
+    'appearance-none',
+    `bg-[url(img/svg/table-arrow-${!isOpen ? 'down':'up'}.svg)] bg-size-[9px_7px] bg-no-repeat bg-position-[90%_center]`,
     rest.className
+    // TODO: выяснить, почему не отображается изображение заднего фона, когда выбрано изображение table-arrow-up
   ));
 
   return <div ref={divEl}>

@@ -25,10 +25,10 @@ function Table<T extends object>({
 
   const renderedRows = data.map((rowData) => {
     const renderedCells = config.map((column) => {
-      return <td className={cellStyles ? cellStyles : 'py-5.5 text-center w-50 text-lg text-(--color-text-blue) underline underline-offset-3 cursor-pointer'} key={column.label}>{column.render(rowData)}</td>
+      return <td className={cellStyles ? cellStyles : 'py-3.5 text-center w-50 text-lg text-(--color-text-blue) underline underline-offset-3 cursor-pointer'} key={column.label}>{column.render(rowData)}</td>
     });
 
-    return <tr className='border-b' key={keyFn(rowData)}>
+    return <tr className='border-b border-(--color-border-gray)' key={keyFn(rowData)}>
       {renderedCells}
     </tr>
   });
